@@ -9,6 +9,20 @@ const nextConfig: NextConfig = {
   // output stays in `.next` exactly as before.
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
 
+  // Hard rule: nothing on map.boatlocal.nl may be indexed (see AGENTS.md).
+  // The root layout's robots meta tag only covers HTML pages; this header
+  // also covers non-HTML responses (images, API routes, files in /public).
+  // Crawlers must be able to fetch a URL to see either signal, so don't
+  // disallow crawling in robots.txt.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
+
   experimental: {
     serverActions: {
       // Default is 1MB, which the recommendation/boat-tour forms blow past

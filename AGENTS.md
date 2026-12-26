@@ -18,7 +18,8 @@ Apply Supabase migrations via the Supabase CLI (`supabase db push`, or `supabase
 site must always stay noindex:
 
 - The root `src/app/layout.tsx` sets `metadata.robots = { index: false, follow: false }`. Do not remove it, and do not give any page its own `metadata.robots` that turns indexing back on.
-- `src/app/robots.ts` disallows the whole site for every crawler.
+- `next.config.ts` sends `X-Robots-Tag: noindex, nofollow` on every path via `headers()`, so non-HTML responses (images, API routes, files in `/public`) are covered too. Do not remove or narrow it.
+- robots.txt must NOT disallow crawling. There is deliberately no `src/app/robots.ts` or `public/robots.txt`. A crawler that is blocked from fetching a page never sees its noindex, so Google can still index the bare URL if something links to it.
 
 Boatlocal.nl's own SEO pages live in the `boatlocal` repo, not here. If a page
 on this app ever needs to be public and indexed, that is a decision for Beer

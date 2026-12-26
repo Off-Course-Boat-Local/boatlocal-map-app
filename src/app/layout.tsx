@@ -31,8 +31,8 @@ export const metadata: Metadata = {
   title: "Local Tips",
   description: "A white-labelled local guide app, with Boat Local tours always one tap away.",
   // Hard rule: map.boatlocal.nl is never meant to rank in search — see
-  // CLAUDE.md. No page below should override this without setting its own
-  // explicit `robots`.
+  // AGENTS.md. No page below may set its own `robots` that turns indexing
+  // back on.
   robots: {
     index: false,
     follow: false,
